@@ -13,7 +13,7 @@ import sh.haven.core.data.EventJournal
 private const val TAG = "SystemSignals"
 
 /**
- * System-signal observer (hd9.1, Ярус 2 of the journal spec): bridges Android
+ * System-signal observer (hd10, Ярус 2 of the journal spec): bridges Android
  * system callbacks into the [EventJournal] so the journal records network
  * transitions, screen on/off, power-save/Doze mode, and memory-pressure
  * signals — all the environmental events that can kill or disrupt a session.
@@ -186,7 +186,7 @@ class SystemSignals(
         try { registerScreen() } catch (e: Exception) { Log.w(TAG, "screen registration failed: ${e.message}") }
         try { registerPower() } catch (e: Exception) { Log.w(TAG, "power registration failed: ${e.message}") }
         try { registerMemory() } catch (e: Exception) { Log.w(TAG, "memory registration failed: ${e.message}") }
-        journal.log("journal", "system signals observer started (hd9.1)")
+        journal.log("journal", "system signals observer started (hd10)")
     }
 
     /** Unregister all system-signal observers. Idempotent. */
