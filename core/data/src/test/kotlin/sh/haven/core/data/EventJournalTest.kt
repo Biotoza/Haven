@@ -31,6 +31,9 @@ class EventJournalTest {
     @Before
     fun setUp() {
         context = org.robolectric.RuntimeEnvironment.getApplication()
+        // hd9.3: the "process up" marker is process-wide now, so each test must
+        // start from a fresh process' worth of state.
+        EventJournal.resetStartMarkerForTest()
         // Clean up any leftover files from a previous test
         File(context.filesDir, "event_journal.log").delete()
         File(context.filesDir, "event_journal.1.log").delete()
@@ -89,16 +92,21 @@ class EventJournalTest {
     }
 
     @Test
-    fun `disable then enable logs the marker exactly once`() {
+    fun `disable then enable does not repeat the process-up marker`() {
         journal = EventJournal(context)
         journal.setEnabled(true)
         journal.setEnabled(false)
-        journal.setEnabled(true) // a real off→on transition logs again
+        journal.setEnabled(true) // a real off→on transition — but the process is the same
 
         val text = File(context.filesDir, "event_journal.log").readText()
+        // hd9.3: the marker means "this process came up with the journal on",
+        // so it is written exactly once per process. A later off→on toggle is a
+        // settings change, not a process start, and must not add another line —
+        // otherwise the hd9.1 journal (HavenApp + ConnectionsViewModel, two
+        // EventJournal instances) reads as two process starts.
         assertEquals(
-            "each real off→on transition appends exactly one marker",
-            2,
+            "the process-up marker is one per process, however often the toggle flips",
+            1,
             Regex("enabled — process up").findAll(text).count(),
         )
     }

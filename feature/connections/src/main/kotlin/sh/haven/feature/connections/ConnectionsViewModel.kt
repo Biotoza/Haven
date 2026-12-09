@@ -240,6 +240,13 @@ class ConnectionsViewModel @Inject constructor(
     data class SessionDeathInfo(
         val timestampMs: Long,
         val reason: String,
+        /**
+         * hd9.3: the transport's own record of the path that ended the session
+         * ("probe-dead", "skip-storm", …), or null when unknown. Kept separate
+         * from [reason] so the journal and a bug report carry the machine-
+         * readable cause even if the human text is ever reworded.
+         */
+        val cause: String? = null,
     )
     private val _sessionDeathInfo = MutableStateFlow<Map<String, SessionDeathInfo>>(emptyMap())
     val sessionDeathInfo: StateFlow<Map<String, SessionDeathInfo>> = _sessionDeathInfo.asStateFlow()
@@ -1336,7 +1343,7 @@ class ConnectionsViewModel @Inject constructor(
                 preferencesRepository.setMoshLastPort(profileId, port, sessionKey)
             }
         }
-        moshSessionManager.onSessionDied = { profileId, sessionId ->
+        moshSessionManager.onSessionDied = { profileId, sessionId, deathCause ->
             // Drain the dead session's transport trace into the connection log
             // before dropping it (#421). The #421 escalation discards the
             // in-memory trace otherwise, so a log captured after auto-recovery
@@ -1355,12 +1362,17 @@ class ConnectionsViewModel @Inject constructor(
             // hd9.1: capture the death reason BEFORE removing the session,
             // so the connections screen can show a banner ("Сессия завершилась
             // в HH:MM · причина: …") without the user having to dig into the
-            // journal. The reason comes from the tail of the transport trace
-            // (the last verdict or error line), or a generic fallback.
-            val deathReason = extractDeathReason(trace)
+            // journal.
+            // hd9.3: the reason comes from the transport's own death cause, not
+            // from the trace tail — on 15.11 the trace was EMPTY (the transport
+            // had been recreated and died on its first socket call) and the
+            // banner showed the meaningless "transport declared dead". The trace
+            // is now only the fallback when no cause was recorded.
+            val deathReason = deathReasonFor(deathCause, trace)
             _sessionDeathInfo.value = _sessionDeathInfo.value + (profileId to SessionDeathInfo(
                 timestampMs = System.currentTimeMillis(),
                 reason = deathReason,
+                cause = deathCause,
             ))
             // Drop the dead session rather than leaving it behind: every
             // reconnect used to add a tab while the corpse lingered, so a few
@@ -1371,7 +1383,9 @@ class ConnectionsViewModel @Inject constructor(
             // "who killed it" question is answerable from the device.
             eventJournal.log(
                 "session-died",
-                "profile=$profileId session=$sessionId reason=$deathReason — transport declared the session dead (clean=false); no auto-reconnect (hd9)",
+                "profile=$profileId session=$sessionId cause=${deathCause ?: "unknown"} " +
+                    "reason=$deathReason — transport declared the session dead (clean=false); " +
+                    "no auto-reconnect (hd9)",
             )
         }
     }

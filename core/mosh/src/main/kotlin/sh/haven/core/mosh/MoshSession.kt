@@ -84,6 +84,15 @@ class MoshSession(
     val stallSeconds: StateFlow<Int?> = _stallSeconds.asStateFlow()
 
     /**
+     * hd9.3: the path that ended the transport ("probe-dead", "skip-storm", …),
+     * or null while the session is alive. Read by [MoshSessionManager] when the
+     * disconnect callback fires, so the death banner can state the real cause
+     * instead of deriving one from a possibly empty log trace.
+     */
+    val deathCause: String?
+        get() = transport?.deathCause?.wire
+
+    /**
      * Start the mosh transport: opens UDP socket, begins send/receive loops.
      *
      * Before wiring up the transport we also push one synthetic byte
@@ -93,6 +102,15 @@ class MoshSession(
      */
     fun start() {
         if (closed) return
+        // hd9.3: the restore flow can reach start() twice (tab rebuilt after a
+        // process restart / configuration change while the transport is still
+        // coming up). A second MoshTransport would orphan the first one — two
+        // sockets, two verdicts, and a session that dies on the abandoned
+        // transport's silence. One transport per session, always.
+        if (transport != null) {
+            Log.d(TAG, "Mosh transport already started for $sessionId — ignoring duplicate start")
+            return
+        }
         Log.d(TAG, "Starting mosh transport for $sessionId: $serverIp:$moshPort")
 
         // Put the client-side terminal into application cursor key mode
