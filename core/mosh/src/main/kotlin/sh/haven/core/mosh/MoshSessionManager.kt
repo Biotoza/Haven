@@ -39,8 +39,13 @@ class MoshSessionManager @Inject constructor(
      * fires this. The feature layer wires it to a single silent reconnect
      * attempt; there is deliberately no retry loop, so a reconnect that itself
      * fails leaves the session in ERROR rather than spinning.
+     *
+     * hd9.3: [deathCause] is the transport's own record of the path that fired
+     * ("probe-dead", "skip-storm", …) or null when the cause is unknown. It is
+     * passed straight through so the death banner never has to guess from a
+     * log tail that may be empty (INC-2026-11-15).
      */
-    var onSessionDied: ((profileId: String, sessionId: String) -> Unit)? = null
+    var onSessionDied: ((profileId: String, sessionId: String, deathCause: String?) -> Unit)? = null
 
     /**
      * Invoked when a session's mosh port is resolved at connect time. The
@@ -247,8 +252,14 @@ class MoshSessionManager @Inject constructor(
                 if (cleanExit) {
                     removeSession(sessionId)
                 } else {
+                    // hd9.3: capture the transport's own death cause BEFORE the
+                    // session (and its transport) is torn down — removeSession
+                    // closes it. Read from the live session record, not from the
+                    // captured `session` snapshot, because the record is what
+                    // holds the MoshSession whose transport died.
+                    val deathCause = _sessions.value[sessionId]?.moshSession?.deathCause
                     updateStatus(sessionId, SessionState.Status.DISCONNECTED)
-                    onSessionDied?.invoke(session.profileId, sessionId)
+                    onSessionDied?.invoke(session.profileId, sessionId, deathCause)
                 }
             },
             verboseBuffer = session.verboseBuffer,

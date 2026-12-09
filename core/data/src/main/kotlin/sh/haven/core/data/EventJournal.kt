@@ -49,12 +49,27 @@ class EventJournal(private val context: Context, private val maxBytes: Long = MA
      * start marker must mean "the process came up with the journal on",
      * not "some subscriber saw the toggle again", so a state-preserving
      * call is a no-op.
+     *
+     * hd9.3: the per-instance guard above was not enough — HavenApp and
+     * ConnectionsViewModel each construct their OWN EventJournal, so a start
+     * still wrote "enabled — process up" twice per process (hd9.1 journal).
+     * The marker is now process-wide: exactly one line per process, whoever
+     * gets there first, and re-enabling after a manual toggle still logs
+     * (that is a state change, not a start).
      */
     fun setEnabled(flag: Boolean) {
         if (enabled == flag) return
         enabled = flag
         if (flag) {
-            log("journal", "enabled — process up (file=${file.name})")
+            // hd9.3: process-wide one-shot. Kept as a static flag (not a file
+            // probe) so the check costs nothing on the hot path and cannot be
+            // confused by a rotated journal that no longer holds the marker.
+            val firstInProcess = synchronized(processMarkerLock) {
+                if (processMarkerLogged) false else { processMarkerLogged = true; true }
+            }
+            if (firstInProcess) {
+                log("journal", "enabled — process up (file=${file.name}, pid=${android.os.Process.myPid()})")
+            }
         }
     }
 
@@ -107,6 +122,19 @@ class EventJournal(private val context: Context, private val maxBytes: Long = MA
 
     companion object {
         internal const val MAX_BYTES = 512L * 1024L
+
+        /** hd9.3: process-wide "start marker already written" flag (see [setEnabled]). */
+        private val processMarkerLock = Any()
+        @Volatile private var processMarkerLogged = false
+
+        /**
+         * hd9.3 test hook: forget that the process-up marker was written, so a
+         * test can observe the marker of a "fresh process" without restarting
+         * the JVM. Production code never calls this.
+         */
+        internal fun resetStartMarkerForTest() {
+            synchronized(processMarkerLock) { processMarkerLogged = false }
+        }
 
         internal fun nowUtc(): String =
             SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US).apply {

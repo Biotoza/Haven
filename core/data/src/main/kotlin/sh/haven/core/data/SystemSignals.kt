@@ -186,7 +186,21 @@ class SystemSignals(
         try { registerScreen() } catch (e: Exception) { Log.w(TAG, "screen registration failed: ${e.message}") }
         try { registerPower() } catch (e: Exception) { Log.w(TAG, "power registration failed: ${e.message}") }
         try { registerMemory() } catch (e: Exception) { Log.w(TAG, "memory registration failed: ${e.message}") }
-        journal.log("journal", "system signals observer started (hd9.1)")
+        // hd9.3: this used to hard-code "(hd9.1)", which made every later build's
+        // journal look like it came from the version where the bug was found.
+        // Log the real package version instead (best effort — a journal line
+        // must never be able to crash startup).
+        journal.log("journal", "system signals observer started (${appVersionName()})")
+    }
+
+    /** hd9.3: `<versionName> (<versionCode>)` of the running package, or "unknown". */
+    private fun appVersionName(): String = try {
+        val info = context.packageManager.getPackageInfo(context.packageName, 0)
+        val code = if (android.os.Build.VERSION.SDK_INT >= 28) info.longVersionCode else @Suppress("DEPRECATION") info.versionCode.toLong()
+        "${info.versionName} ($code)"
+    } catch (e: Exception) {
+        Log.w(TAG, "Could not read app version: ${e.message}")
+        "unknown"
     }
 
     /** Unregister all system-signal observers. Idempotent. */
