@@ -43,6 +43,10 @@
     <string name="settings_exclude_recents_subtitle">Сакрива Haven-ову картицу из екрана скорашњих; сесије настављају са извршавањем. Поново отворите интерфејс иконом апликације.</string>
     <string name="settings_connection_logging_title">Вођење дневника повезивања</string>
     <string name="settings_connection_logging_subtitle">Снимање догађаја повезивања (успостављање везе, прекид везе, грешке). Чува се локално, заштићено шифровањем уређаја</string>
+    <string name="settings_event_journal_title">Журнал догађаја</string>
+    <string name="settings_event_journal_subtitle">Бележи разлоге зашто сесије нестају или се поново повезују. Само на овом уређају; подразумевано искључено.</string>
+    <string name="settings_event_journal_export_title">Извоз журнала догађаја</string>
+    <string name="settings_event_journal_export_subtitle">Подели снимљене догађаје за дијагностику</string>
     <string name="settings_view_connection_log_title">Прикажи дневник повезивања</string>
     <string name="settings_view_connection_log_subtitle">Историја повезивања и догађаји</string>
     <string name="settings_verbose_logging_title">Детаљно вођење дневника повезивања</string>
@@ -453,6 +457,12 @@
     <string name="settings_paired_clients_unpair_message">Када се наредни пут повеже, мораће да се одобри, и опозваће се свако ауто-одобравање.</string>
     <string name="settings_paired_clients_unpair_confirm">Обриши упаривање</string>
     <string name="settings_paired_clients_unpaired_toast">Обрисано је упаривање са ‘%1$s’</string>
+    <plurals name="settings_proot_idle_minutes">
+        <item quantity="one">%1$d минут</item>
+        <item quantity="few">%1$d минута</item>
+        <item quantity="many">%1$d минута</item>
+        <item quantity="other">%1$d минута</item>
+    </plurals>
     <string name="settings_credential_keystore_broken_title">Складиште акредитива није доступно</string>
     <string name="settings_credential_keystore_broken_subtitle">Складиште кључева овог уређаја је изгубило кључ акредитива апликације Haven. Сачуване лозинке не могу да се прочитају и нове не могу да се сачувају. Тапните за поправак.</string>
     <string name="settings_credential_reset_title">Желите ли да поправите складиште акредитива?</string>

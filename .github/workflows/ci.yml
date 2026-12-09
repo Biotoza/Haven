@@ -62,11 +62,18 @@ jobs:
       # channel for a day while every build of ours stayed green.
       - name: Assert submodules point at first-party repos
         run: |
+          # First-party = upstream org + this fork's org. The fork repoints
+          # submodules at its own mirrors (e.g. termlib, mosh-kotlin on
+          # Biotoza/*) so CI can build review SHAs that upstream has not
+          # merged; that is the workflow this comment describes, and the URL
+          # still decides whose build logic runs, so the allowlist must cover
+          # the fork org too — otherwise every fork PR goes red on this step
+          # (observed: hd9.2 PR run 45586647874).
           foreign=$(git config -f .gitmodules --get-regexp '\.url$' \
-            | grep -vE ' https://github\.com/GlassOnTin/' || true)
+            | grep -vE ' https://github\.com/(GlassOnTin|Biotoza)/' || true)
           if [ -n "$foreign" ]; then
             echo "$foreign"
-            echo "::error::Submodule URL(s) above are not under github.com/GlassOnTin. A submodule's build scripts execute on this runner; merge the commit into our fork and point at that SHA instead."
+            echo "::error::Submodule URL(s) above are not under github.com/GlassOnTin or github.com/Biotoza. A submodule's build scripts execute on this runner; merge the commit into our fork and point at that SHA instead."
             exit 1
           fi
       # Validate the gradle-wrapper.jar that CI actually executes against

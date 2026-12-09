@@ -287,7 +287,6 @@
     <string name="tasker_insert_variable">Уметни променљиву</string>
     <string name="tasker_toggle_overlay">Прикажи команду уживо у терминалу</string>
     <string name="tasker_toggle_block">Сачекај док се команда не заврши</string>
-    <string name="tasker_blurb">%1$s: %2$s</string>
     <string name="tasker_channel_name">Резултати команде</string>
     <string name="tasker_watch_title">Посматрање %1$s</string>
     <string name="tasker_watch_text">Тапните да се %1$s покрене уживо у терминалу</string>
@@ -304,6 +303,30 @@
     <string name="backup_pull_toast_failure">Повлачење резервне копије није успело: %1$s</string>
     <string name="backup_pull_started">Резервна копија се повлачи у позадини…</string>
     <string name="backup_pull_no_password">Није сачувана ниједна лозинка. Отвара се Haven…</string>
+    <plurals name="app_agent_more_pending">
+        <item quantity="one">＋иза овога чека још %1$d захтев — видећете га након тога</item>
+        <item quantity="few">＋иза овога чекају још %1$d захтева — видећете их након тога</item>
+        <item quantity="many">＋иза овога чека још %1$d захтева — видећете их након тога</item>
+        <item quantity="other">＋иза овога чекају још %1$d захтева — видећете их након тога</item>
+    </plurals>
+    <plurals name="agent_summary_connections">
+        <item quantity="one">%1$d веза</item>
+        <item quantity="few">%1$d везе</item>
+        <item quantity="many">%1$d веза</item>
+        <item quantity="other">%1$d везе</item>
+    </plurals>
+    <plurals name="agent_summary_sessions">
+        <item quantity="one">%1$d сесија</item>
+        <item quantity="few">%1$d сесије</item>
+        <item quantity="many">%1$d сесија</item>
+        <item quantity="other">%1$d сесије</item>
+    </plurals>
+    <plurals name="agent_summary_remotes">
+        <item quantity="one">%1$d удаљено складиште</item>
+        <item quantity="few">%1$d удаљена складишта</item>
+        <item quantity="many">%1$d удаљених складишта</item>
+        <item quantity="other">%1$d удаљена складишта</item>
+    </plurals>
     <string name="update_notification_channel">Ажурирања апликације</string>
     <string name="update_notification_title">Доступан је Haven %1$s</string>
     <string name="update_notification_text">Тапните да се отвори страница издања.</string>
@@ -364,8 +387,6 @@
     <string name="app_desktop_guest_user_description">Љуске и X11 десктопе покреће као обичан корисник (uid 1000) са sudo без лозинке уместо као корени корисник. Оставите празно или поставите на root за режим кореног корисника.</string>
     <string name="app_desktop_guest_user_label">Корисничко име</string>
     <string name="app_desktop_guest_user_hint">root (или нпр. корисник)</string>
-    <string name="app_desktop_routing_socks5_hint">socks5h://127.0.0.1:1080</string>
-    <string name="app_desktop_routing_http_hint">http://127.0.0.1:8080</string>
     <string name="app_guest_services_title"></string>
     <string name="app_guest_services_description">Позадински сервери који се извршавају у активној Линукс дистрибуцији на loopback интерфејсу.</string>
     <string name="app_guest_services_running">Извршава се · 127.0.0.1:%1$d</string>

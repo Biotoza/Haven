@@ -5,6 +5,11 @@ the corresponding GitHub Release; a release can't ship without its section
 (enforced by `scripts/check-changelog.sh` in CI). The GitHub "Full Changelog"
 compare link is appended automatically — don't add it here.
 
+## v5.94.71-hd9.2
+
+- Rebase the hd9.2 honest-death line onto upstream v5.94.71 (hybrid post-quantum SSH key fix, #859). The event journal, session-death forensics, mosh orphan cleanup and graceful close features from hd9 carry forward unchanged. mosh-kotlin is pinned at the honest-death-verdict head (29595b9) on the Biotoza fork so CI can fetch it.
+- Complete Serbian (sr) translations for event-journal, key bulk-delete and agent summary strings that had drifted out of the sr locale, and remove four stale `translatable="false"` entries that should never have been in a locale file. Regenerated `docs/i18n/strings.json`.
+
 ## v5.94.71
 
 - Fix hybrid post-quantum SSH keys (ssh-mldsa44-ed25519) importing but then falling back to password: the sshlib engine only offers these key types when the device's crypto providers can perform the composite signature, which most Android builds cannot. Haven now registers its bundled BouncyCastle when the platform lacks the service, so the key is actually offered to the server (#859).
