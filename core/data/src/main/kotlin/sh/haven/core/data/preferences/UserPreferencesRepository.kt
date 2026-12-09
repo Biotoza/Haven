@@ -1741,7 +1741,8 @@ class UserPreferencesRepository @Inject constructor(
      * with [toolbarMinButtonWidth], which keeps operating in scaled dp.
      */
     val toolbarKeyScale: Flow<Float> = dataStore.data.map { prefs ->
-        prefs.floatSafe(toolbarKeyScaleKey) ?: DEFAULT_TOOLBAR_KEY_SCALE
+        (prefs.floatSafe(toolbarKeyScaleKey) ?: DEFAULT_TOOLBAR_KEY_SCALE)
+            .coerceIn(MIN_TOOLBAR_KEY_SCALE, MAX_TOOLBAR_KEY_SCALE)
     }
 
     /**
@@ -2853,10 +2854,13 @@ class UserPreferencesRepository @Inject constructor(
         const val DEFAULT_TOOLBAR_MIN_BUTTON_WIDTH = 0
         const val MIN_TOOLBAR_MIN_BUTTON_WIDTH = 0
         const val MAX_TOOLBAR_MIN_BUTTON_WIDTH = 64
-        // Terminal toolbar key scale (#641). 1.0 = the un-scaled toolbar.
-        const val DEFAULT_TOOLBAR_KEY_SCALE = 1.0f
-        const val MIN_TOOLBAR_KEY_SCALE = 1.0f
-        const val MAX_TOOLBAR_KEY_SCALE = 2.0f
+        // Terminal toolbar height scale (#641, #hd10). 1.0 = the un-scaled toolbar.
+        // Default lowered from 1.0 to 0.8 (#hd10): the panel was too tall — 0.8
+        // brings a 32 dp key down to ~26 dp, still touch-ergonomic. The slider
+        // range 0.7–1.5 lets users go from compact to large.
+        const val DEFAULT_TOOLBAR_KEY_SCALE = 0.8f
+        const val MIN_TOOLBAR_KEY_SCALE = 0.7f
+        const val MAX_TOOLBAR_KEY_SCALE = 1.5f
         /** What Haven asked RDP servers for before it was configurable (#422). */
         const val DEFAULT_RDP_WIDTH = 1920
         const val DEFAULT_RDP_HEIGHT = 1080

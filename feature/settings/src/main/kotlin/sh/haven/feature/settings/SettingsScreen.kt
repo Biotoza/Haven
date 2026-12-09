@@ -4151,8 +4151,10 @@ private fun ToolbarSimpleEditor(
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
 
-                // Key scale (#641): grows the whole toolbar — heights, icons,
-                // spacing, glyph text — rather than stretching keys wider.
+                // Toolbar height scale (#641, #hd10): scales the whole toolbar —
+                // heights, icons, spacing, glyph text — rather than stretching
+                // keys wider. Range 0.7×–1.5× of the base size; default 0.8×
+                // (compact). 15 steps → 0.05 increments (70, 75, 80, …, 150 %).
                 var scaleSlider by remember(keyScale) {
                     mutableStateOf(keyScale)
                 }
@@ -4166,8 +4168,8 @@ private fun ToolbarSimpleEditor(
                     value = scaleSlider,
                     onValueChange = { scaleSlider = it },
                     onValueChangeFinished = { onKeyScaleChange(scaleSlider) },
-                    valueRange = 1f..2f,
-                    steps = 19,
+                    valueRange = 0.7f..1.5f,
+                    steps = 15,
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
 
