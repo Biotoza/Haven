@@ -2031,6 +2031,7 @@ fun TerminalScreen(
                                 isShiftActive = { shiftActive },
                                 interceptCtrlShiftV = interceptCtrlShiftV,
                                 keyboardMode = keyboardMode,
+                                noExtractUiInStandard = noExtractUiInStandard,
                                 tapToPositionCursorOnPrompt = tapToPositionCursorOnPrompt,
                                 modifierManager = modifierManager,
                                 sudoPromptDetectionEnabled = sudoPromptDetectionEnabled,
@@ -2462,6 +2463,7 @@ private fun TerminalPaneHost(
     isShiftActive: () -> Boolean,
     interceptCtrlShiftV: Boolean,
     keyboardMode: HavenKeyboardMode,
+    noExtractUiInStandard: Boolean,
     tapToPositionCursorOnPrompt: Boolean,
     modifierManager: ModifierManager,
     sudoPromptDetectionEnabled: Boolean,
@@ -2759,6 +2761,7 @@ private fun TerminalPaneHost(
                     if (swipeArrowsMode && !isMouseMode) swipeArrowsQuantumMultiplier(fontSize) else 1f,
                 mouseModeActive = isMouseMode && mouseInputEnabled,
                 keyboardMode = keyboardMode,
+                noExtractUiInStandard = noExtractUiInStandard,
                 tapToPositionCursorOnPrompt = tapToPositionCursorOnPrompt,
             )
         }
