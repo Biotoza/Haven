@@ -505,6 +505,8 @@ fun HavenNavHost(
         .collectAsState(initial = false)
     val imeFlagNoExtractUi by preferencesRepository.imeFlagNoExtractUi
         .collectAsState(initial = true)
+    val imeFlagNoExtractUiStandard by preferencesRepository.imeFlagNoExtractUiStandard
+        .collectAsState(initial = false)
     val imeFlagNoPersonalizedLearning by preferencesRepository.imeFlagNoPersonalizedLearning
         .collectAsState(initial = true)
     val customKeyboardFlags = if (keyboardCustomMode) {
@@ -778,6 +780,7 @@ fun HavenNavHost(
                         terminalRightClick = terminalRightClick,
                         tapToPositionCursorOnPrompt = tapToPositionCursorOnPrompt,
                         allowStandardKeyboard = allowStandardKeyboard,
+                        noExtractUiInStandard = imeFlagNoExtractUiStandard,
                         onToggleStandardKeyboard = {
                             coroutineScope.launch {
                                 preferencesRepository.setAllowStandardKeyboard(!allowStandardKeyboard)

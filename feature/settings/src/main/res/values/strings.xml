@@ -569,6 +569,8 @@
     <string name="settings_ime_flag_full_editor_detail">Give the IME a real Editable. Needed for voice input, swipe typing, and CJK composition. Conflicts with the autocorrect-suppression hint above.</string>
     <string name="settings_ime_flag_no_extract_ui_title">Suppress fullscreen IME</string>
     <string name="settings_ime_flag_no_extract_ui_detail">IME_FLAG_NO_EXTRACT_UI — stops landscape\'s fullscreen IME UI from showing.</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_title">Suppress fullscreen IME in Standard mode</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_detail">Also apply NO_EXTRACT_UI when the Standard keyboard preset is on, so the landscape fullscreen IME stays hidden while suggestions remain available. Off by default.</string>
     <string name="settings_ime_flag_no_learning_title">Block IME from learning</string>
     <string name="settings_ime_flag_no_learning_detail">IME_FLAG_NO_PERSONALIZED_LEARNING — privacy: IME\'s word bank ignores typed text. Strong enough on Gboard to also hide the mic.</string>
 

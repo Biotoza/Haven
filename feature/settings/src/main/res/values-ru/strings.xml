@@ -419,6 +419,8 @@
     <string name="settings_ime_flag_full_editor_detail">Предоставляет IME настоящий Editable. Нужен для голосового ввода, свайп-набора и CJK-композиции. Конфликтует с подсказкой отключения автокоррекции выше.</string>
     <string name="settings_ime_flag_no_extract_ui_title">Подавить полноэкранный IME</string>
     <string name="settings_ime_flag_no_extract_ui_detail">IME_FLAG_NO_EXTRACT_UI — предотвращает показ полноэкранного IME в альбомной ориентации.</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_title">Подавить полноэкранный IME в Стандартном режиме</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_detail">Применять NO_EXTRACT_UI и в Стандартном режиме клавиатуры: полноэкранный IME в альбомной ориентации скрыт, а подсказки остаются. По умолчанию выключено.</string>
     <string name="settings_ime_flag_no_learning_title">Запретить IME обучаться</string>
     <string name="settings_ime_flag_no_learning_detail">IME_FLAG_NO_PERSONALIZED_LEARNING — конфиденциальность: словарь IME игнорирует введённый текст. Достаточно сильно, чтобы скрыть микрофон в Gboard.</string>
     <string name="settings_mcp_tools_title">Инструменты MCP</string>

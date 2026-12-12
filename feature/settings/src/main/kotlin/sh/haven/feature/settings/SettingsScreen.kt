@@ -1960,12 +1960,14 @@ fun SettingsScreen(
             autoCorrect = viewModel.imeFlagAutoCorrect.collectAsState().value,
             fullEditor = viewModel.imeFlagFullEditor.collectAsState().value,
             noExtractUi = viewModel.imeFlagNoExtractUi.collectAsState().value,
+            noExtractUiStandard = viewModel.imeFlagNoExtractUiStandard.collectAsState().value,
             noPersonalizedLearning = viewModel.imeFlagNoPersonalizedLearning.collectAsState().value,
             onNoSuggestions = viewModel::setImeFlagNoSuggestions,
             onVisiblePassword = viewModel::setImeFlagVisiblePassword,
             onAutoCorrect = viewModel::setImeFlagAutoCorrect,
             onFullEditor = viewModel::setImeFlagFullEditor,
             onNoExtractUi = viewModel::setImeFlagNoExtractUi,
+            onNoExtractUiStandard = viewModel::setImeFlagNoExtractUiStandard,
             onNoPersonalizedLearning = viewModel::setImeFlagNoPersonalizedLearning,
             onDismiss = { showImeFlagsDialog = false },
         )
@@ -4813,12 +4815,14 @@ private fun ImeFlagsDialog(
     autoCorrect: Boolean,
     fullEditor: Boolean,
     noExtractUi: Boolean,
+    noExtractUiStandard: Boolean,
     noPersonalizedLearning: Boolean,
     onNoSuggestions: (Boolean) -> Unit,
     onVisiblePassword: (Boolean) -> Unit,
     onAutoCorrect: (Boolean) -> Unit,
     onFullEditor: (Boolean) -> Unit,
     onNoExtractUi: (Boolean) -> Unit,
+    onNoExtractUiStandard: (Boolean) -> Unit,
     onNoPersonalizedLearning: (Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -4866,6 +4870,12 @@ private fun ImeFlagsDialog(
                     detail = stringResource(R.string.settings_ime_flag_no_extract_ui_detail),
                     checked = noExtractUi,
                     onCheckedChange = onNoExtractUi,
+                )
+                ImeFlagToggle(
+                    title = stringResource(R.string.settings_ime_flag_no_extract_ui_standard_title),
+                    detail = stringResource(R.string.settings_ime_flag_no_extract_ui_standard_detail),
+                    checked = noExtractUiStandard,
+                    onCheckedChange = onNoExtractUiStandard,
                 )
                 ImeFlagToggle(
                     title = stringResource(R.string.settings_ime_flag_no_learning_title),

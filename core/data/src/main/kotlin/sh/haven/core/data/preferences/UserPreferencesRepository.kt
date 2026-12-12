@@ -156,6 +156,7 @@ class UserPreferencesRepository @Inject constructor(
     private val imeFlagAutoCorrectKey = booleanPreferencesKey("ime_flag_auto_correct")
     private val imeFlagFullEditorKey = booleanPreferencesKey("ime_flag_full_editor")
     private val imeFlagNoExtractUiKey = booleanPreferencesKey("ime_flag_no_extract_ui")
+    private val imeFlagNoExtractUiStandardKey = booleanPreferencesKey("ime_flag_no_extract_ui_standard")
     private val imeFlagNoPersonalizedLearningKey = booleanPreferencesKey("ime_flag_no_personalized_learning")
     private val interceptCtrlShiftVKey = booleanPreferencesKey("intercept_ctrl_shift_v")
     private val reflowTerminalOnKeyboardKey = booleanPreferencesKey("reflow_terminal_on_keyboard")
@@ -1041,6 +1042,7 @@ class UserPreferencesRepository @Inject constructor(
     val imeFlagAutoCorrect: Flow<Boolean> = dataStore.data.map { it[imeFlagAutoCorrectKey] ?: false }
     val imeFlagFullEditor: Flow<Boolean> = dataStore.data.map { it[imeFlagFullEditorKey] ?: false }
     val imeFlagNoExtractUi: Flow<Boolean> = dataStore.data.map { it[imeFlagNoExtractUiKey] ?: true }
+    val imeFlagNoExtractUiStandard: Flow<Boolean> = dataStore.data.map { it[imeFlagNoExtractUiStandardKey] ?: false }
     val imeFlagNoPersonalizedLearning: Flow<Boolean> = dataStore.data.map { it[imeFlagNoPersonalizedLearningKey] ?: true }
 
     suspend fun setImeFlagNoSuggestions(v: Boolean) { dataStore.edit { it[imeFlagNoSuggestionsKey] = v } }
@@ -1048,6 +1050,7 @@ class UserPreferencesRepository @Inject constructor(
     suspend fun setImeFlagAutoCorrect(v: Boolean) { dataStore.edit { it[imeFlagAutoCorrectKey] = v } }
     suspend fun setImeFlagFullEditor(v: Boolean) { dataStore.edit { it[imeFlagFullEditorKey] = v } }
     suspend fun setImeFlagNoExtractUi(v: Boolean) { dataStore.edit { it[imeFlagNoExtractUiKey] = v } }
+    suspend fun setImeFlagNoExtractUiStandard(v: Boolean) { dataStore.edit { it[imeFlagNoExtractUiStandardKey] = v } }
     suspend fun setImeFlagNoPersonalizedLearning(v: Boolean) { dataStore.edit { it[imeFlagNoPersonalizedLearningKey] = v } }
 
     /**

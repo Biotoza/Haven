@@ -1300,6 +1300,8 @@ class SettingsViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
     val imeFlagNoExtractUi: StateFlow<Boolean> = preferencesRepository.imeFlagNoExtractUi
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+    val imeFlagNoExtractUiStandard: StateFlow<Boolean> = preferencesRepository.imeFlagNoExtractUiStandard
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
     val imeFlagNoPersonalizedLearning: StateFlow<Boolean> = preferencesRepository.imeFlagNoPersonalizedLearning
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 
@@ -1308,6 +1310,7 @@ class SettingsViewModel @Inject constructor(
     fun setImeFlagAutoCorrect(v: Boolean) { viewModelScope.launch { preferencesRepository.setImeFlagAutoCorrect(v) } }
     fun setImeFlagFullEditor(v: Boolean) { viewModelScope.launch { preferencesRepository.setImeFlagFullEditor(v) } }
     fun setImeFlagNoExtractUi(v: Boolean) { viewModelScope.launch { preferencesRepository.setImeFlagNoExtractUi(v) } }
+    fun setImeFlagNoExtractUiStandard(v: Boolean) { viewModelScope.launch { preferencesRepository.setImeFlagNoExtractUiStandard(v) } }
     fun setImeFlagNoPersonalizedLearning(v: Boolean) { viewModelScope.launch { preferencesRepository.setImeFlagNoPersonalizedLearning(v) } }
 
     fun setInterceptCtrlShiftV(enabled: Boolean) {

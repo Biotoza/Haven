@@ -616,6 +616,8 @@ fun TerminalScreen(
      * preset modes (Secure/Standard/Raw above). #115 follow-up.
      */
     customKeyboardFlags: sh.haven.core.terminal.ImeFlagSet? = null,
+    /** Opt-in NO_EXTRACT_UI for the Standard keyboard preset. (#hd10 T4) */
+    noExtractUiInStandard: Boolean = false,
     interceptCtrlShiftV: Boolean = true,
     /**
      * User opt-in to resize the PTY (reflow / SIGWINCH) on a soft-keyboard
@@ -1929,6 +1931,7 @@ fun TerminalScreen(
                                         isShiftActive = { shiftActive },
                                         interceptCtrlShiftV = interceptCtrlShiftV,
                                         keyboardMode = keyboardMode,
+                                        noExtractUiInStandard = noExtractUiInStandard,
                                         tapToPositionCursorOnPrompt = tapToPositionCursorOnPrompt,
                                         modifierManager = modifierManager,
                                         sudoPromptDetectionEnabled = sudoPromptDetectionEnabled,
@@ -1989,6 +1992,7 @@ fun TerminalScreen(
                                         isShiftActive = { shiftActive },
                                         interceptCtrlShiftV = interceptCtrlShiftV,
                                         keyboardMode = keyboardMode,
+                                        noExtractUiInStandard = noExtractUiInStandard,
                                         tapToPositionCursorOnPrompt = tapToPositionCursorOnPrompt,
                                         modifierManager = modifierManager,
                                         sudoPromptDetectionEnabled = sudoPromptDetectionEnabled,
