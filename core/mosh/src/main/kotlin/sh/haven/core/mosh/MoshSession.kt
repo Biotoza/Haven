@@ -47,12 +47,13 @@ class MoshSession(
     private val socketProvider: UdpSocketProvider =
         UdpSocketProvider { AndroidUdpAdapter() },
     /**
-     * Reports whether the device has a usable network, so the transport can
-     * tell a roaming session apart from one the server no longer has (#421).
-     * Defaults to "assume online"; [MoshSessionManager] supplies the real
-     * ConnectivityManager-backed check.
+     * Out-of-band verdict on whether the server-side session still exists.
+     * Forwarded to the transport: silence alone never kills a session, and
+     * this callback is the only gate on the silence-death escalation
+     * (`true` = verified gone, `false` = alive, `null` = unknown — keep
+     * waiting). Wired by [MoshSessionManager] from the probe verdict cache.
      */
-    private val networkAvailable: () -> Boolean = { true },
+    private val serverSessionDead: (() -> Boolean?)? = null,
 ) : Closeable {
 
     @Volatile
@@ -83,6 +84,15 @@ class MoshSession(
     val stallSeconds: StateFlow<Int?> = _stallSeconds.asStateFlow()
 
     /**
+     * hd9.3: the path that ended the transport ("probe-dead", "skip-storm", …),
+     * or null while the session is alive. Read by [MoshSessionManager] when the
+     * disconnect callback fires, so the death banner can state the real cause
+     * instead of deriving one from a possibly empty log trace.
+     */
+    val deathCause: String?
+        get() = transport?.deathCause?.wire
+
+    /**
      * Start the mosh transport: opens UDP socket, begins send/receive loops.
      *
      * Before wiring up the transport we also push one synthetic byte
@@ -92,6 +102,15 @@ class MoshSession(
      */
     fun start() {
         if (closed) return
+        // hd9.3: the restore flow can reach start() twice (tab rebuilt after a
+        // process restart / configuration change while the transport is still
+        // coming up). A second MoshTransport would orphan the first one — two
+        // sockets, two verdicts, and a session that dies on the abandoned
+        // transport's silence. One transport per session, always.
+        if (transport != null) {
+            Log.d(TAG, "Mosh transport already started for $sessionId — ignoring duplicate start")
+            return
+        }
         Log.d(TAG, "Starting mosh transport for $sessionId: $serverIp:$moshPort")
 
         // Put the client-side terminal into application cursor key mode
@@ -125,7 +144,7 @@ class MoshSession(
             initialCols = initialCols,
             initialRows = initialRows,
             socketProvider = socketProvider,
-            networkAvailable = networkAvailable,
+            serverSessionDead = serverSessionDead,
         )
         transport = t
         t.start(scope)
