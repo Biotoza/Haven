@@ -40116,6 +40116,44 @@
      }
     },
     {
+     "name": "settings_ime_flag_no_extract_ui_standard_title",
+     "en": "Suppress fullscreen IME in Standard mode",
+     "comment": "#509 #517: native crashes recovered from the system on the next launch",
+     "args": [],
+     "t": {
+      "ar": "إخفاء لوحة المفاتيح بملء الشاشة في الوضع القياسي",
+      "bn": "স্ট্যান্ডার্ড মোডে ফুলস্ক্রিন IME দমন করুন",
+      "de": "Vollbild-IME im Standardmodus unterdrücken",
+      "es": "Suprimir IME a pantalla completa en modo Estándar",
+      "fr": "Masquer l\\'IME plein écran en mode Standard",
+      "hi": "स्टैंडर्ड मोड में फुलस्क्रीन IME दबाएँ",
+      "ja": "標準モードで全画面IMEを抑止",
+      "ko": "표준 모드에서 전체 화면 IME 억제",
+      "pt": "Suprimir IME em tela cheia no modo Padrão",
+      "ru": "Подавить полноэкранный IME в Стандартном режиме",
+      "zh": "标准模式下抑制全屏输入法"
+     }
+    },
+    {
+     "name": "settings_ime_flag_no_extract_ui_standard_detail",
+     "en": "Also apply NO_EXTRACT_UI when the Standard keyboard preset is on, so the landscape fullscreen IME stays hidden while suggestions remain available. Off by default.",
+     "comment": "#509 #517: native crashes recovered from the system on the next launch",
+     "args": [],
+     "t": {
+      "ar": "يطبّق NO_EXTRACT_UI أيضاً عند تفعيل الوضع القياسي للوحة المفاتيح، فتبقى لوحة ملء الشاشة الأفقية مخفية مع بقاء الاقتراحات. متوقف افتراضياً.",
+      "bn": "স্ট্যান্ডার্ড কীবোর্ড প্রিসেট চালু থাকলেও NO_EXTRACT_UI প্রয়োগ করুন, যাতে ল্যান্ডস্কেপ ফুলস্ক্রিন IME লুকানো থাকে আর সাজেশন থাকে। ডিফল্ট বন্ধ।",
+      "de": "NO_EXTRACT_UI auch im Standard-Tastaturmodus anwenden: Das Vollbild-IME im Querformat bleibt ausgeblendet, Vorschläge bleiben erhalten. Standardmäßig aus.",
+      "es": "Aplica NO_EXTRACT_UI también en el modo de teclado Estándar: el IME a pantalla completa en horizontal queda oculto y las sugerencias siguen disponibles. Desactivado por defecto.",
+      "fr": "Applique NO_EXTRACT_UI aussi en mode clavier Standard : l\\'IME plein écran en paysage reste masqué, les suggestions restent disponibles. Désactivé par défaut.",
+      "hi": "स्टैंडर्ड कीबोर्ड मोड में भी NO_EXTRACT_UI लागू करें — लैंडस्केप फुलस्क्रीन IME छिपा रहेगा और सुझाव बने रहेंगे। डिफ़ॉल्ट: बंद।",
+      "ja": "標準キーボードモードでもNO_EXTRACT_UIを適用し、横向きの全画面IMEを非表示にします。候補は引き続き利用可能。デフォルトはオフ。",
+      "ko": "표준 키보드 모드에서도 NO_EXTRACT_UI를 적용해 가로 전체 화면 IME를 숨깁니다. 추천 단어는 계속 사용 가능. 기본값: 꺼짐.",
+      "pt": "Aplica NO_EXTRACT_UI também no modo de teclado Padrão: o IME em tela cheia na horizontal fica oculto e as sugestões continuam disponíveis. Desativado por padrão.",
+      "ru": "Применять NO_EXTRACT_UI и в Стандартном режиме клавиатуры: полноэкранный IME в альбомной ориентации скрыт, а подсказки остаются. По умолчанию выключено.",
+      "zh": "标准键盘模式下也应用 NO_EXTRACT_UI，横屏全屏输入法保持隐藏，候选词仍然可用。默认关闭。"
+     }
+    },
+    {
      "name": "settings_ime_flag_no_learning_title",
      "en": "Block IME from learning",
      "comment": "#509 #517: native crashes recovered from the system on the next launch",

@@ -419,6 +419,8 @@
     <string name="settings_ime_flag_full_editor_detail">Fournir à l\'IME un vrai Editable. Nécessaire pour la saisie vocale, le glissement et la composition CJK. En conflit avec l\'indication de suppression de correction automatique ci-dessus.</string>
     <string name="settings_ime_flag_no_extract_ui_title">Supprimer l\'IME plein écran</string>
     <string name="settings_ime_flag_no_extract_ui_detail">IME_FLAG_NO_EXTRACT_UI — empêche l\'interface IME plein écran en paysage de s\'afficher.</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_title">Masquer l\'IME plein écran en mode Standard</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_detail">Applique NO_EXTRACT_UI aussi en mode clavier Standard : l\'IME plein écran en paysage reste masqué, les suggestions restent disponibles. Désactivé par défaut.</string>
     <string name="settings_ime_flag_no_learning_title">Bloquer l\'apprentissage de l\'IME</string>
     <string name="settings_ime_flag_no_learning_detail">IME_FLAG_NO_PERSONALIZED_LEARNING — confidentialité : la banque de mots de l\'IME ignore le texte saisi. Suffisamment fort sur Gboard pour masquer aussi le micro.</string>
     <string name="settings_mcp_tools_title">Outils MCP</string>

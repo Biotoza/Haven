@@ -418,6 +418,8 @@
     <string name="settings_ime_flag_full_editor_detail">为输入法提供真实的 Editable。语音输入、滑动输入和 CJK 组合输入所需。与上方自动纠正抑制提示冲突。</string>
     <string name="settings_ime_flag_no_extract_ui_title">禁止全屏输入法</string>
     <string name="settings_ime_flag_no_extract_ui_detail">IME_FLAG_NO_EXTRACT_UI — 阻止横屏时全屏输入法 UI 显示。</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_title">标准模式下抑制全屏输入法</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_detail">标准键盘模式下也应用 NO_EXTRACT_UI，横屏全屏输入法保持隐藏，候选词仍然可用。默认关闭。</string>
     <string name="settings_ime_flag_no_learning_title">阻止输入法学习</string>
     <string name="settings_ime_flag_no_learning_detail">IME_FLAG_NO_PERSONALIZED_LEARNING — 隐私：输入法词库忽略输入文本。对 Gboard 效果足够强，同时也会隐藏麦克风。</string>
     <string name="settings_mcp_tools_title">MCP 工具</string>

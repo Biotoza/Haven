@@ -419,6 +419,8 @@
     <string name="settings_ime_flag_full_editor_detail">IME に実際の Editable を渡します。音声入力、スワイプ入力、CJK 変換に必要。上記の自動修正抑制ヒントと競合します。</string>
     <string name="settings_ime_flag_no_extract_ui_title">全画面 IME を抑制</string>
     <string name="settings_ime_flag_no_extract_ui_detail">IME_FLAG_NO_EXTRACT_UI — 横向き時の全画面 IME UI を非表示にします。</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_title">標準モードで全画面IMEを抑止</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_detail">標準キーボードモードでもNO_EXTRACT_UIを適用し、横向きの全画面IMEを非表示にします。候補は引き続き利用可能。デフォルトはオフ。</string>
     <string name="settings_ime_flag_no_learning_title">IME の学習をブロック</string>
     <string name="settings_ime_flag_no_learning_detail">IME_FLAG_NO_PERSONALIZED_LEARNING — プライバシー: IME の単語バンクが入力テキストを無視します。Gboard ではマイクも非表示になるほど強力です。</string>
     <string name="settings_mcp_tools_title">MCPツール</string>

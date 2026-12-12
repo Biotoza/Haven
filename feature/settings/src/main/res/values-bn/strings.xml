@@ -419,6 +419,8 @@
     <string name="settings_ime_flag_full_editor_detail">IME-কে একটি real Editable দিন। Voice ইনপুট, swipe typing এবং CJK composition-এর জন্য প্রয়োজন। উপরের autocorrect-suppression ইঙ্গিতের সাথে সংঘর্ষ হয়।</string>
     <string name="settings_ime_flag_no_extract_ui_title">Fullscreen IME দমন করুন</string>
     <string name="settings_ime_flag_no_extract_ui_detail">IME_FLAG_NO_EXTRACT_UI — landscape-এর fullscreen IME UI দেখানো বন্ধ করে।</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_title">স্ট্যান্ডার্ড মোডে ফুলস্ক্রিন IME দমন করুন</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_detail">স্ট্যান্ডার্ড কীবোর্ড প্রিসেট চালু থাকলেও NO_EXTRACT_UI প্রয়োগ করুন, যাতে ল্যান্ডস্কেপ ফুলস্ক্রিন IME লুকানো থাকে আর সাজেশন থাকে। ডিফল্ট বন্ধ।</string>
     <string name="settings_ime_flag_no_learning_title">IME-কে শেখা থেকে বিরত রাখুন</string>
     <string name="settings_ime_flag_no_learning_detail">IME_FLAG_NO_PERSONALIZED_LEARNING — গোপনীয়তা: IME-এর word bank টাইপ করা টেক্সট উপেক্ষা করে। Gboard-এ mic লুকাতেও যথেষ্ট শক্তিশালী।</string>
     <string name="settings_mcp_tools_title">MCP টুল</string>

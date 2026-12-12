@@ -419,6 +419,8 @@
     <string name="settings_ime_flag_full_editor_detail">إعطاء IME Editable حقيقيًا. مطلوب للإدخال الصوتي والكتابة بالسحب وتأليف CJK. يتعارض مع تلميح كبت التصحيح التلقائي أعلاه.</string>
     <string name="settings_ime_flag_no_extract_ui_title">كبت IME ملء الشاشة</string>
     <string name="settings_ime_flag_no_extract_ui_detail">IME_FLAG_NO_EXTRACT_UI — يمنع ظهور واجهة IME ملء الشاشة في الوضع الأفقي.</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_title">إخفاء لوحة المفاتيح بملء الشاشة في الوضع القياسي</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_detail">يطبّق NO_EXTRACT_UI أيضاً عند تفعيل الوضع القياسي للوحة المفاتيح، فتبقى لوحة ملء الشاشة الأفقية مخفية مع بقاء الاقتراحات. متوقف افتراضياً.</string>
     <string name="settings_ime_flag_no_learning_title">منع IME من التعلم</string>
     <string name="settings_ime_flag_no_learning_detail">IME_FLAG_NO_PERSONALIZED_LEARNING — خصوصية: يتجاهل مستودع كلمات IME ما يُكتب. قوي بما يكفي على Gboard لإخفاء الميكروفون أيضًا.</string>
     <string name="settings_mcp_tools_title">أدوات MCP</string>

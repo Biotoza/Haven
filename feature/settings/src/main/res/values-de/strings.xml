@@ -419,6 +419,8 @@
     <string name="settings_ime_flag_full_editor_detail">Gibt der IME ein echtes Editable. Erforderlich für Spracheingabe, Wischtippen und CJK-Komposition. Steht im Konflikt mit dem Autokorrektur-Unterdrückungs-Hinweis oben.</string>
     <string name="settings_ime_flag_no_extract_ui_title">Vollbild-IME unterdrücken</string>
     <string name="settings_ime_flag_no_extract_ui_detail">IME_FLAG_NO_EXTRACT_UI — verhindert die Vollbild-IME-Oberfläche im Querformat.</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_title">Vollbild-IME im Standardmodus unterdrücken</string>
+    <string name="settings_ime_flag_no_extract_ui_standard_detail">NO_EXTRACT_UI auch im Standard-Tastaturmodus anwenden: Das Vollbild-IME im Querformat bleibt ausgeblendet, Vorschläge bleiben erhalten. Standardmäßig aus.</string>
     <string name="settings_ime_flag_no_learning_title">IME-Lernfunktion sperren</string>
     <string name="settings_ime_flag_no_learning_detail">IME_FLAG_NO_PERSONALIZED_LEARNING — Datenschutz: Die Wortdatenbank der IME ignoriert eingetippten Text. Auf Gboard stark genug, um auch das Mikrofon auszublenden.</string>
     <string name="settings_mcp_tools_title">MCP-Tools</string>
