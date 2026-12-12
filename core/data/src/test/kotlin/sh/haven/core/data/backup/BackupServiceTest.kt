@@ -200,7 +200,9 @@ class BackupServiceTest {
         }
 
         val repo = UserPreferencesRepository(mockk(relaxed = true), dataStore)
-        assertEquals(2.0f, repo.toolbarKeyScale.first())
+        // Heal: Int 2 -> Float 2.0f; the toolbar slider now clamps reads
+        // to 0.7-1.5 (#hd10), so 2.0f is coerced to 1.5f on read.
+        assertEquals(1.5f, repo.toolbarKeyScale.first())
         assertEquals(3.0f, repo.desktopTouchpadSensitivity.first())
         assertEquals(2.0f, repo.mailFontScale.first())
         assertEquals(2.0f, repo.appWindowDefaultScale.first())
