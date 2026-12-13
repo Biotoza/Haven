@@ -1216,9 +1216,16 @@ class TerminalViewModel @Inject constructor(
                 result = byteArrayOf((b and 0x1F).toByte())
             }
         }
-        if (alt) {
-            result = byteArrayOf(0x1b) + result
-        }
+        // Alt is NOT prefixed here. The terminal library already emits the
+        // ESC prefix itself (dispatchKey with the Alt modifier bit, wired
+        // through the ModifierManager bridge), and its two 1-byte outputs
+        // (ESC, then the key) are glued into one SSH write by the
+        // InputCoalescer. Adding a second ESC here produced a 2-byte first
+        // packet that BYPASSED coalescing ("multi-byte input... send
+        // directly") — so ESC and CR left as separate writes, mosh delivered
+        // them as two events, prompt_toolkit saw a lone Escape (cancels the
+        // input) followed by Enter (submits), and Alt+Enter erased-and-sent
+        // instead of inserting a newline. (#hd10)
         return result
     }
 
