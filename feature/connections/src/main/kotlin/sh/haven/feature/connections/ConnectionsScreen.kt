@@ -2178,7 +2178,14 @@ private fun ConnectionTreeItem(
                     )
                     TextButton(onClick = {
                         onDismissDeath()
-                        onNewSession()
+                        // Fresh dial through the same chain as a row tap.
+                        // "New session" reuses a LIVE connection's config,
+                        // which a dead session by definition does not have —
+                        // it answered "config not found, reconnect first"
+                        // forever (2026-12-13, first field death). A row tap
+                        // dials the profile from scratch, with key, password
+                        // and identity resolution included.
+                        onTap()
                     }) {
                         Text(
                             stringResource(R.string.connections_session_died_reconnect),

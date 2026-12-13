@@ -5,6 +5,22 @@ the corresponding GitHub Release; a release can't ship without its section
 (enforced by `scripts/check-changelog.sh` in CI). The GitHub "Full Changelog"
 compare link is appended automatically — don't add it here.
 
+## v5.94.71-hd10-fix3
+
+- Fix the death-banner "Подключить заново" button: it now dials the profile
+  fresh through the row-tap chain (keys, password, identity resolution)
+  instead of the "new session" path, which requires a LIVE connection's
+  config — a dead session answered "config not found, reconnect first"
+  forever (first field death, 2026-12-13).
+- Fix a false skip-storm kill (mosh-kotlin e33b0fe): a receive gap longer
+  than 60 s ends the storm and zeroes the skip counter, so morning-network
+  skips + hours of silence + two afternoon skips no longer escalate into a
+  death verdict. A session that survived an outage now lives to heal, per
+  the d21f2c2 survival contract.
+- Carry the hd10-fix2 keyboard fixes into this build: shared editable across
+  InputConnections (restartInput no longer blanks the IME mirror, termlib
+  d75890c5) and Alt+Enter as a single packet (duplicate ESC prefix removed).
+
 ## v5.94.71-hd9.2
 
 - Rebase the hd9.2 honest-death line onto upstream v5.94.71 (hybrid post-quantum SSH key fix, #859). The event journal, session-death forensics, mosh orphan cleanup and graceful close features from hd9 carry forward unchanged. mosh-kotlin is pinned at the honest-death-verdict head (29595b9) on the Biotoza fork so CI can fetch it.
