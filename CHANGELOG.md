@@ -5,6 +5,20 @@ the corresponding GitHub Release; a release can't ship without its section
 (enforced by `scripts/check-changelog.sh` in CI). The GitHub "Full Changelog"
 compare link is appended automatically — don't add it here.
 
+## v5.94.71-hd10-fix4
+
+- Keyboard desync fixes (live test 2026-12-15): the suppression queue is
+  now fed only in Secure mode (in fullEditor the IME never re-fires chars
+  through sendKeyEvent, so the queue grew forever); zero-length composing
+  regions no longer reach the Editable, killing the SPAN_EXCLUSIVE_EXCLUSIVE
+  spam and the getExtractedText re-read loop that made SwiftKey drop typed
+  characters and auto-send Enter after Backspace.
+- Selection menu sits a full row above the selection end, so it no longer
+  covers the selected word or hides the drag handles.
+- New setting "Selection toolbar": disable the copy/paste/arrow row that
+  appeared under the main toolbar during selection and made the terminal
+  text jump a row.
+
 ## v5.94.71-hd10-fix3
 
 - Fix the death-banner "Подключить заново" button: it now dials the profile

@@ -707,6 +707,7 @@ fun TerminalScreen(
     val altLocked by viewModel.altLocked.collectAsState()
     val toolbarKeyScale by viewModel.toolbarKeyScale.collectAsState()
     val swipeArrowsMode by viewModel.swipeArrowsMode.collectAsState()
+    val selectionToolbarEnabled by viewModel.selectionToolbarEnabled.collectAsState()
     val ambiwidthModePref by viewModel.terminalAmbiwidthMode.collectAsState()
     val termlibAmbiwidthMode = remember(ambiwidthModePref) {
         when (ambiwidthModePref) {
@@ -2246,6 +2247,7 @@ fun TerminalScreen(
                             vncLoading = localVncLoading,
                             selectionController = selectionController,
                             selectionActive = selectionActive,
+                            selectionToolbarEnabled = selectionToolbarEnabled,
                             hyperlinkUri = currentHyperlinkUri,
                             onPaste = { text -> activeTab.sendInput(text.toByteArray()) },
                             reorderMode = reorderMode,

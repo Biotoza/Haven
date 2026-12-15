@@ -1043,6 +1043,11 @@ class TerminalViewModel @Inject constructor(
     val swipeArrowsMode: StateFlow<Boolean> = preferencesRepository.swipeArrowsMode
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
+    /** Selection toolbar row visibility (see UserPreferencesRepository). */
+    val selectionToolbarEnabled: StateFlow<Boolean> =
+        preferencesRepository.selectionToolbarEnabled
+            .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
     fun toggleSwipeArrows() {
         viewModelScope.launch {
             preferencesRepository.setSwipeArrowsMode(!swipeArrowsMode.value)

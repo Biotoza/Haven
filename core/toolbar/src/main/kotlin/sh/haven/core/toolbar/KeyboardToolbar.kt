@@ -309,6 +309,7 @@ fun KeyboardToolbar(
     vncLoading: Boolean = false,
     selectionController: SelectionController? = null,
     selectionActive: Boolean = false,
+    selectionToolbarEnabled: Boolean = true,
     hyperlinkUri: String? = null,
     onPaste: (String) -> Unit = {},
     reorderMode: Boolean = false,
@@ -570,7 +571,7 @@ fun KeyboardToolbar(
                         onPopupOpenChanged(open || showAddKeyDialog || showSnippetsSheet || showTextInputDialog)
                     },
                 )
-            } else if (selectionActive && selectionController != null) {
+            } else if (selectionActive && selectionController != null && selectionToolbarEnabled) {
                 Column {
                     if (effectiveLayout.rows.size >= 2) {
                         ToolbarRow(

@@ -145,6 +145,7 @@ class UserPreferencesRepository @Inject constructor(
     private val mouseInputEnabledKey = booleanPreferencesKey("mouse_input_enabled")
     private val swipeArrowsModeKey = booleanPreferencesKey("swipe_arrows_mode")
     private val terminalRightClickKey = booleanPreferencesKey("terminal_right_click")
+    private val selectionToolbarEnabledKey = booleanPreferencesKey("selection_toolbar_enabled")
     private val allowStandardKeyboardKey = booleanPreferencesKey("allow_standard_keyboard")
     private val rawKeyboardModeKey = booleanPreferencesKey("raw_keyboard_mode")
     // Custom keyboard mode (#115 follow-up) — when on, overrides the
@@ -969,6 +970,22 @@ class UserPreferencesRepository @Inject constructor(
     suspend fun setTerminalRightClick(enabled: Boolean) {
         dataStore.edit { prefs ->
             prefs[terminalRightClickKey] = enabled
+        }
+    }
+
+    /**
+     * Show the selection toolbar row (copy/paste/arrows) under the main
+     * toolbar while a selection is active. Disabling keeps the toolbar
+     * layout unchanged during selection, so the terminal text doesn't
+     * jump a row (live test 15.12).
+     */
+    val selectionToolbarEnabled: Flow<Boolean> = dataStore.data.map { prefs ->
+        prefs[selectionToolbarEnabledKey] ?: true
+    }
+
+    suspend fun setSelectionToolbarEnabled(enabled: Boolean) {
+        dataStore.edit { prefs ->
+            prefs[selectionToolbarEnabledKey] = enabled
         }
     }
 

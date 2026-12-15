@@ -32332,6 +32332,44 @@
      }
     },
     {
+     "name": "settings_selection_toolbar_title",
+     "en": "Selection toolbar",
+     "comment": "Terminal section",
+     "args": [],
+     "t": {
+      "ar": "شريط التحديد",
+      "bn": "নির্বাচন টুলবার",
+      "de": "Auswahl-Symbolleiste",
+      "es": "Barra de selección",
+      "fr": "Barre de sélection",
+      "hi": "चयन टूलबार",
+      "ja": "選択ツールバー",
+      "ko": "선택 도구 모음",
+      "pt": "Barra de seleção",
+      "ru": "Панель выделения",
+      "zh": "选择工具栏"
+     }
+    },
+    {
+     "name": "settings_selection_toolbar_subtitle",
+     "en": "Show the copy/paste/arrow row under the main toolbar while text is selected. Disable to keep the terminal from jumping a row during selection",
+     "comment": "Terminal section",
+     "args": [],
+     "t": {
+      "ar": "إظهار صف النسخ/اللصق/الأسهم أسفل الشريط الرئيسي عند تحديد النص. عطّله كي لا يقفز الطرفية سطراً أثناء التحديد",
+      "bn": "টেক্সট নির্বাচনের সময় প্রধান টুলবারের নিচে কপি/পেস্ট/তীরের সারি দেখান। নির্বাচনের সময় টার্মিনাল এক লাইন না লাফানোর জন্য বন্ধ করুন",
+      "de": "Zeigt beim Markieren von Text die Reihe Kopieren/Einfügen/Pfeile unter der Hauptsymbolleiste. Deaktivieren, damit das Terminal beim Markieren keine Zeile springt",
+      "es": "Muestra la fila copiar/pegar/flechas bajo la barra principal al seleccionar texto. Desactívala para que el terminal no salte una línea al seleccionar",
+      "fr": "Affiche la rangée copier/coller/flèches sous la barre principale pendant la sélection. Désactivez-la pour que le terminal ne saute pas de ligne",
+      "hi": "टेक्स्ट चयन के दौरान मुख्य टूलबार के नीचे कॉपी/पेस्ट/तीर पंक्ति दिखाएँ। चयन के समय टर्मिनल को एक पंक्ति न उछलने देने के लिए बंद करें",
+      "ja": "テキスト選択中にメインツールバーの下へコピー/貼り付け/矢印の列を表示します。選択時にターミナルが1行ジャンプしないよう無効にできます",
+      "ko": "텍스트 선택 중 기본 도구 모음 아래에 복사/붙여넣기/화살표 행을 표시합니다. 선택 중 터미널이 한 줄 튀지 않게 하려면 끄세요",
+      "pt": "Mostra a linha copiar/colar/setas sob a barra principal ao selecionar texto. Desative para o terminal não pular uma linha durante a seleção",
+      "ru": "Показывать ряд копирования/вставки/стрелок под основной панелью при выделении текста. Отключите, чтобы терминал не прыгал на строку при выделении",
+      "zh": "选中文本时在主工具栏下方显示复制/粘贴/箭头行。关闭后选择文本时终端不会跳动一行"
+     }
+    },
+    {
      "name": "settings_swipe_arrows_exit_hint",
      "en": "With the app tab bar hidden and a session open, swipes keep sending arrows until the toolbar\\'s Swipe key is tapped. Add the Swipe key to the toolbar so it\\'s always there",
      "comment": "Terminal section",

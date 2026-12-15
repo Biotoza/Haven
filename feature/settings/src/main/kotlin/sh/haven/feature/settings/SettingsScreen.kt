@@ -241,6 +241,7 @@ fun SettingsScreen(
     val bandwidthAutoSuggest by viewModel.bandwidthAutoSuggest.collectAsState()
     val terminalRightClick by viewModel.terminalRightClick.collectAsState()
     val terminalSwipeArrows by viewModel.terminalSwipeArrows.collectAsState()
+    val terminalSelectionToolbar by viewModel.terminalSelectionToolbar.collectAsState()
     val swipeArrowsExitHintVisible by viewModel.swipeArrowsExitHintVisible.collectAsState()
     val tapToPositionCursorOnPrompt by viewModel.terminalTapToPositionCursor.collectAsState()
     val bellNotification by viewModel.terminalBellNotification.collectAsState()
@@ -930,6 +931,13 @@ fun SettingsScreen(
             subtitle = stringResource(R.string.settings_swipe_arrows_subtitle),
             checked = terminalSwipeArrows,
             onCheckedChange = viewModel::setTerminalSwipeArrows,
+        )
+        SettingsToggleItem(
+            icon = Icons.Filled.ContentCopy,
+            title = stringResource(R.string.settings_selection_toolbar_title),
+            subtitle = stringResource(R.string.settings_selection_toolbar_subtitle),
+            checked = terminalSelectionToolbar,
+            onCheckedChange = viewModel::setTerminalSelectionToolbar,
         )
         if (swipeArrowsExitHintVisible) {
             // #730: with the tab bar hidden, the toolbar's Swipe key is the

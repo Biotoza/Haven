@@ -819,6 +819,10 @@ class SettingsViewModel @Inject constructor(
     val terminalSwipeArrows: StateFlow<Boolean> = preferencesRepository.swipeArrowsMode
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
+    val terminalSelectionToolbar: StateFlow<Boolean> =
+        preferencesRepository.selectionToolbarEnabled
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+
     /**
      * #730: with swipe-arrows latched and the app tab bar hidden, a session
      * tab on screen means swipes no longer switch screens either — the
@@ -1238,6 +1242,12 @@ class SettingsViewModel @Inject constructor(
     fun setTerminalSwipeArrows(enabled: Boolean) {
         viewModelScope.launch {
             preferencesRepository.setSwipeArrowsMode(enabled)
+        }
+    }
+
+    fun setTerminalSelectionToolbar(enabled: Boolean) {
+        viewModelScope.launch {
+            preferencesRepository.setSelectionToolbarEnabled(enabled)
         }
     }
 

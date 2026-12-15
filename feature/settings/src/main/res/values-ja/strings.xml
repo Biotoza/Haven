@@ -251,6 +251,8 @@
     <string name="settings_tap_to_position_subtitle">シェルプロンプト内をタップしてその列にカーソルを移動。OSC 133プロンプトマーカーが必要です（starship、fish 3.6+、最近のbash/zshシェル統合設定）。これらを送信しないシェルでは効果なし</string>
     <string name="settings_swipe_arrows_title">スワイプで矢印キー送信</string>
     <string name="settings_swipe_arrows_subtitle">ターミナルでの横スワイプで、タブを切り替えず ← →（長押しで連続）を送ります。ツールバーのスワイプキーも同じモードを切り替えます</string>
+    <string name="settings_selection_toolbar_title">選択ツールバー</string>
+    <string name="settings_selection_toolbar_subtitle">テキスト選択中にメインツールバーの下へコピー/貼り付け/矢印の列を表示します。選択時にターミナルが1行ジャンプしないよう無効にできます</string>
     <string name="settings_swipe_arrows_exit_hint">アプリのタブバーを非表示にしてセッションを開いている間は、ツールバーのスワイプキーを押すまでスワイプが矢印キーを送り続けます。いつでも使えるようスワイプキーをツールバーに追加してください</string>
     <string name="settings_swipe_arrows_add_key">スワイプキーを追加</string>
 
