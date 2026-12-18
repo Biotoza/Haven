@@ -5,6 +5,20 @@ the corresponding GitHub Release; a release can't ship without its section
 (enforced by `scripts/check-changelog.sh` in CI). The GitHub "Full Changelog"
 compare link is appended automatically — don't add it here.
 
+## v5.94.71-hd10-fix5
+
+- Fix the delete/type mess with predictions on (auto-correct off):
+  SwiftKey marks each committed word with setComposingRegion, and the
+  remembered replacement length outlived any manual deletion around it.
+  New words then stayed in track-only mode and never reached the
+  terminal until the next punctuation commit, which backspaced the
+  stale length over unrelated text.
+  - deleteSurroundingText with a real backspace now drops the pending
+    region — a manual deletion makes it stale.
+  - setComposingText validates the region by cursor position and falls
+    through to eager typing once the cursor has moved on.
+  - Termlib pin: hd10-eager db638ad0.
+
 ## v5.94.71-hd10-fix4
 
 - Keyboard desync fixes (live test 2026-12-15): the suppression queue is
