@@ -13,8 +13,8 @@ android {
         applicationId = "sh.haven.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1000
-        versionName = "5.94.71-hd10-fix5"
+        versionCode = 1001
+        versionName = "5.94.71-hd10-fix6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

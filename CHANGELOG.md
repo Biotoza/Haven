@@ -5,6 +5,21 @@ the corresponding GitHub Release; a release can't ship without its section
 (enforced by `scripts/check-changelog.sh` in CI). The GitHub "Full Changelog"
 compare link is appended automatically — don't add it here.
 
+## v5.94.71-hd10-fix6
+
+- Fix intermittent Alt+Enter loss. The #298 round-5 line-boundary IME
+  reset (editable clear + restartInput) fired on Enter DOWN while the
+  Alt+Enter gesture was still in flight: the IME's trailing events
+  (Enter UP, Alt UP) then hit the old, inactive InputConnection and the
+  combo was dropped (logcat: "getExtractedText on inactive
+  InputConnection" right after the restart).
+  - The reset is now skipped when Enter arrives with Alt held —
+    Alt+Enter is a newline inside a multi-line input, not a command
+    boundary, and the IME keeps its composition context across it.
+  - Bare-Enter path is unchanged: the reset still fires immediately,
+    so the stale-line and suggestion-context fixes stay intact.
+  - Termlib pin: hd10-eager 26dbe378.
+
 ## v5.94.71-hd10-fix5
 
 - Fix the delete/type mess with predictions on (auto-correct off):
