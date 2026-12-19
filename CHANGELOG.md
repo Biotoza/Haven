@@ -5,6 +5,28 @@ the corresponding GitHub Release; a release can't ship without its section
 (enforced by `scripts/check-changelog.sh` in CI). The GitHub "Full Changelog"
 compare link is appended automatically — don't add it here.
 
+## v5.94.71-hd10-fix7
+
+- Alt+Enter, take two (fix6 read the wrong Alt source). The toolbar Alt
+  lives in the sticky ModifierManager, not in the IME event's meta flags —
+  SwiftKey's Enter carries none, so the fix6 skip never fired and the
+  line-boundary reset still killed the InputConnection mid-gesture
+  (live logcat 19.12: "getExtractedText on inactive InputConnection"
+  right after every Alt+Enter). The guard now reads
+  keyboardHandler.hasStickyCtrlOrAlt() as well; the commitText-only
+  Enter fallback gets the same guard, captured before dispatch.
+- Selection pill lifted another half char height: it still caught half
+  of the top-left drag handle (живой тест 19.12).
+- Xvnc orphan scan (startup cleanup) can no longer hang the phone: the
+  /proc sweep now skips kernel threads (no /proc/<pid>/exe) — the class
+  that froze a read on crtc_commit and pegged one core at 100% for 42+
+  minutes, heating the phone (AP 51°C) — and every cmdline/environ read
+  is bounded by `timeout 1`.
+- Cursor/Enter keys are always logged with their keyCode in the phone's
+  own Logcat capture (DEBUG level), so spacebar-swipe and Alt+Enter
+  live tests are readable without adb.
+- Termlib pin: hd10-eager 73f363b0.
+
 ## v5.94.71-hd10-fix6
 
 - Fix intermittent Alt+Enter loss. The #298 round-5 line-boundary IME
