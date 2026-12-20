@@ -146,7 +146,6 @@
     <string name="keys_discover_picker_title">Резидентни SSH кључеви</string>
     <string name="keys_discover_picker_body">Изаберите резидентне кључеве које желите да увезете. Сваки постаје нова ставка SSH кључа; сам безбедносни кључ још увек садржи приватни материјал.</string>
     <string name="keys_discover_import_selected">Увези изабрано</string>
-    <string name="keys_discover_cred_detail">%1$s · %2$s</string>
     <string name="keys_security_key">Безбедосни кључ (YubiKey)</string>
     <string name="keys_security_key_hint">Подесите нови SSH кључ на FIDO2 кључу, или увезите кључеве који се већ налазе на њему.</string>
     <string name="keys_from_provider">Користи кључ из %1$s</string>
@@ -220,4 +219,16 @@
     <string name="keys_selection_delete">Обриши изабране кључеве</string>
     <string name="keys_bulk_delete_body">Ово не може да се поништи. Материјал приватног кључа се брише из складишта кључева.</string>
     <string name="keys_bulk_delete_in_use">Користи га сачувана веза: %1$s. Те везе ће престати да потврђују идентитет кључем.</string>
+    <plurals name="keys_bulk_delete_title">
+        <item quantity="one">Обрисати %1$d кључ?</item>
+        <item quantity="few">Обрисати %1$d кључа?</item>
+        <item quantity="many">Обрисати %1$d кључева?</item>
+        <item quantity="other">Обрисати %1$d кључа?</item>
+    </plurals>
+    <plurals name="keys_selected_count">
+        <item quantity="one">Изабран %1$d</item>
+        <item quantity="few">Изабрано %1$d</item>
+        <item quantity="many">Изабрано %1$d</item>
+        <item quantity="other">Изабрано %1$d</item>
+    </plurals>
 </resources>

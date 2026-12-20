@@ -60,6 +60,12 @@ fun HavenTerminal(
     onPasteShortcut: (() -> Unit)? = null,
     onPasteRequest: (() -> Unit)? = null,
     keyboardMode: HavenKeyboardMode = HavenKeyboardMode.Secure,
+    /**
+     * Opt-in: in Standard keyboard mode also set IME_FLAG_NO_EXTRACT_UI
+     * (suppress the IME's fullscreen-editor overlay in landscape).
+     * Default false — Standard keeps full IME features. (#hd10 T4)
+     */
+    noExtractUiInStandard: Boolean = false,
     tapToPositionCursorOnPrompt: Boolean = false,
     onScrollControllerAvailable: ((org.connectbot.terminal.ScrollController) -> Unit)? = null,
     onGestureInjectorReady: ((org.connectbot.terminal.GestureInjector) -> Unit)? = null,
@@ -106,6 +112,7 @@ fun HavenTerminal(
                 noPersonalizedLearning = it.flags.noPersonalizedLearning,
             )
         },
+        noExtractUiInStandard = noExtractUiInStandard,
         onPasteShortcut = onPasteShortcut,
         onPasteRequest = onPasteRequest,
         tapToPositionCursorOnPrompt = tapToPositionCursorOnPrompt,
