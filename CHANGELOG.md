@@ -5,6 +5,29 @@ the corresponding GitHub Release; a release can't ship without its section
 (enforced by `scripts/check-changelog.sh` in CI). The GitHub "Full Changelog"
 compare link is appended automatically — don't add it here.
 
+## v5.94.71-hd10-fix8
+
+- Shift-swipe cursor control, take two: fix7's IME mirror only *notified*
+  the IME of the moved cursor (onUpdateSelection) but never moved the
+  Selection inside the mirror Editable — getExtractedText kept reporting
+  the stale end position, so SwiftKey still judged the forward swipe
+  invalid and sent nothing (live logcat 20.12: after DPAD_LEFT the
+  extract still said sel=end). The mirror now moves the real Selection
+  for arrow keys, key-event letters and Alt+Enter.
+- Predictive-text duplication fixed: SwiftKey's re-correction re-includes
+  text the terminal already holds in the new composing buffer
+  ("Р" → "пофиксился.Ра", "1" → "11.12" after "11." was committed), and
+  the old delta logic re-sent it — "пофиксилсяпофиксился", "11.11.12",
+  "22.2.02" (live logcat 20.12). The composing delta is now aligned
+  against the terminal mirror: the longest overlap already on screen is
+  skipped, only the true tail is sent.
+- Selection pill geometry re-anchored: the lift was expressed in char
+  heights (1.5 ≈ 54px on the S24) while the drag handle is a fixed 24dp
+  (72px) circle — the pill bottom sat on the handle, white on white
+  (скрин 20.12). The pill now clears the handle circle plus an 8dp gap
+  and is horizontally centered over the selection with the edge clamp
+  keeping short first words on screen.
+
 ## v5.94.71-hd10-fix7
 
 - Alt+Enter, take two (fix6 read the wrong Alt source). The toolbar Alt
