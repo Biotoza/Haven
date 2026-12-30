@@ -30,10 +30,10 @@ build_one() {
         x86_64)    cc="x86_64-linux-gnu-gcc";  strip="x86_64-linux-gnu-strip" ;;
         *) echo "unsupported ABI: $abi" >&2; exit 1 ;;
     esac
-    command -v "$cc" >/dev/null 2>&1 || {
-        echo "$cc not found — install gcc-aarch64-linux-gnu / gcc-x86-64-linux-gnu" >&2
-        exit 1
-    }
+    if ! command -v "$cc" >/dev/null 2>&1; then
+        echo "SKIP $abi: $cc not found (install gcc-aarch64-linux-gnu / gcc-x86-64-linux-gnu)" >&2
+        return 0
+    fi
     local out_dir="$ASSET_ROOT/$abi"
     mkdir -p "$out_dir"
 

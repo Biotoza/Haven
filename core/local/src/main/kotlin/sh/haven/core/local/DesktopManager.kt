@@ -2400,8 +2400,9 @@ internal fun buildMozillaKioskLaunchBlock(execCommand: String, profileTag: Strin
     moz_live=0
     for p in /proc/[0-9]*; do
         [ -r "${'$'}p/cmdline" ] || continue
+        [ -r "${'$'}p/exe" ] || continue
         [ "${'$'}{p##*/}" = "${'$'}${'$'}" ] && continue
-        first=${'$'}(tr '\0' ' ' < "${'$'}p/cmdline" 2>/dev/null | awk '{print ${'$'}1}')
+        first=${'$'}(timeout 1 tr '\0' ' ' < "${'$'}p/cmdline" 2>/dev/null | awk '{print ${'$'}1}')
         case "${'$'}{first##*/}" in
             firefox|firefox-esr|firefox-bin|librewolf|librewolf-bin)
                 moz_live=1
@@ -2441,7 +2442,8 @@ internal fun buildProotKioskRunScript(execCommand: String, display: Int): String
 internal fun appWindowSessionScanScript(xdg: String): String = """
     for p in /proc/[0-9]*; do
         [ -r ${'$'}p/environ ] || continue
-        if tr '\0' '\n' < ${'$'}p/environ 2>/dev/null | grep -qx "XDG_RUNTIME_DIR=$xdg"; then
+        [ -r ${'$'}p/exe ] || continue
+        if timeout 1 tr '\0' '\n' < ${'$'}p/environ 2>/dev/null | grep -qx "XDG_RUNTIME_DIR=$xdg"; then
             echo "${'$'}{p##*/}"
         fi
     done
@@ -2458,7 +2460,8 @@ internal fun nestedWaylandScanScript(targets: List<String>): String {
     return """
         for p in /proc/[0-9]*; do
             [ -r ${'$'}p/cmdline ] || continue
-            first=${'$'}(tr '\0' ' ' < ${'$'}p/cmdline 2>/dev/null | awk '{print ${'$'}1}')
+            [ -r ${'$'}p/exe ] || continue
+            first=${'$'}(timeout 1 tr '\0' ' ' < ${'$'}p/cmdline 2>/dev/null | awk '{print ${'$'}1}')
             case "${'$'}{first##*/}" in $caseArm) echo "${'$'}{p##*/}";; esac
         done
     """.trimIndent()
@@ -2468,7 +2471,8 @@ internal fun nestedWaylandScanScript(targets: List<String>): String {
 internal val CMDLINE_SCAN_SCRIPT: String = """
     for p in /proc/[0-9]*; do
         [ -r ${'$'}p/cmdline ] || continue
-        echo "${'$'}{p##*/}\t${'$'}(tr '\0' ' ' < ${'$'}p/cmdline 2>/dev/null)"
+        [ -r ${'$'}p/exe ] || continue
+        echo "${'$'}{p##*/}\t${'$'}(timeout 1 tr '\0' ' ' < ${'$'}p/cmdline 2>/dev/null)"
     done
 """.trimIndent()
 
