@@ -5,6 +5,23 @@ the corresponding GitHub Release; a release can't ship without its section
 (enforced by `scripts/check-changelog.sh` in CI). The GitHub "Full Changelog"
 compare link is appended automatically — don't add it here.
 
+## v5.94.71-hd10-fix9
+
+- Alt+Enter with predictive text fixed: SwiftKey's autospace cleanup
+  (deleteSurroundingText(1,0) right before Enter) synthesized a DEL
+  that spent the one-shot toolbar Alt, so Alt+Enter arrived bare, sent
+  the line and wiped the mirror — a tapped word or emoji vanished
+  (live 30.12: "Тест багов" sent as "Тест"). Synthesized DELs no
+  longer consume the sticky modifier; real key-event backspaces do.
+- Mosh transport no longer rebinds its socket while a skip storm is in
+  progress: skips mean packets are flowing, and each rebind changed our
+  source port, so the server wheel-bursted its retransmit queue into
+  the very storm that then hit the death thresholds (live 21.12: 7
+  rebinds fed 26 skips / 120s no-progress → skip-storm death). The
+  rebind decision is now a pure `shouldRebind()` gated on
+  `skipsSinceProgress == 0`; silence (no packets at all) still rebinds
+  as before.
+
 ## v5.94.71-hd10-fix8
 
 - Shift-swipe cursor control, take two: fix7's IME mirror only *notified*

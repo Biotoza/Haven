@@ -530,6 +530,7 @@ build_mbedtls() {
         cd "$BUILD"
         "$CMAKE_BIN" "$SRC" \
             -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DMBEDTLS_FATAL_WARNINGS=OFF \
             -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI="$ABI" \
             -DANDROID_PLATFORM="android-$API" \
